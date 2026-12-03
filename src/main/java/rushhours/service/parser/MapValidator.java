@@ -105,6 +105,7 @@ public class MapValidator {
       if (line == null
               || line.length() != border.length()
               || (!line.startsWith(rowLabel + " |")
+              && !line.startsWith(rowLabel + " E")
               && !line.startsWith(rowLabel + "E|"))) {
         throw new MapParserException(
                 "Hibás formátum a(z) " + (row + 1) + ". sorban."
@@ -128,7 +129,8 @@ public class MapValidator {
         }
       }
 
-      if (line.charAt(rowLabelWidth) == 'E') {
+      if (line.charAt(leftBorder) == 'E'
+              || line.charAt(rowLabelWidth) == 'E') {
         leftExitCount++;
       }
 
