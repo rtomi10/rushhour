@@ -68,8 +68,8 @@ public class BoardRenderer {
               String.format("%" + rowLabelWidth + "d", row + 1);
 
       result.append(rowLabel);
-      result.append(hasExit(board, row, ExitEnum.LEFT) ? 'E' : ' ');
-      result.append('|');
+      result.append(' ');
+      result.append(hasExit(board, row, ExitEnum.LEFT) ? 'E' : '|');
 
       for (int column = 0; column < columns; column++) {
         result.append(cells[row][column]).append(' ');
