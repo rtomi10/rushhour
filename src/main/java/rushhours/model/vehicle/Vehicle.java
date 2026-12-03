@@ -28,10 +28,10 @@ public final class Vehicle implements VehicleInterface {
 
   public Vehicle(char id, Position position, int length, Orientation orientation) {
     if (position == null || orientation == null) {
-      throw new VehicleException("Position and Orientation are both null");
+      throw new VehicleException("Pozició és Orientation nem lehet null.");
     }
     if (length != 2 && length != 3) {
-      throw new VehicleException("Length must be 2 or 3");
+      throw new VehicleException("A hossznak kettőnek vagy háromnak kell lennie.");
     }
 
     this.id = id;
