@@ -53,7 +53,7 @@ public class BufferedWriterMapWriterTest {
     List<String> savedLines =
             Files.readAllLines(outputFile, StandardCharsets.UTF_8);
 
-    Assertions.assertTrue(savedLines.contains("1E|A A . . E"));
+    Assertions.assertTrue(savedLines.contains("1 EA A . . E"));
     Assertions.assertTrue(savedLines.contains("2 |. . . . |"));
 
     LOGGER.info("A writer sikeresen fájlba mentette a táblát.");
