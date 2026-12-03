@@ -51,7 +51,8 @@ public class MapParser implements MapParserInterface {
 
       int rowLabelWidth = String.valueOf(rows).length();
 
-      if (line.charAt(rowLabelWidth) == 'E') {
+      if (line.charAt(leftBorder) == 'E'
+              || line.charAt(rowLabelWidth) == 'E') {
         exits.add(new Exit(row, ExitEnum.LEFT));
       }
 
@@ -144,7 +145,7 @@ public class MapParser implements MapParserInterface {
    * Ellenőrzi, hogy mindkét céljármű szabályosan szerepel-e a pályán.
    *
    * @param vehicles a pályán létrehozott járművek
-   * @param exits    a pályán található kijáratok
+   * @param exits a pályán található kijáratok
    * @throws MapParserException ha valamelyik céljármű érvénytelen
    */
   private void validateTargetVehicle(
@@ -159,7 +160,7 @@ public class MapParser implements MapParserInterface {
    * Ellenőrzi a megadott céljármű jelenlétét, tájolását és kijáratát.
    *
    * @param vehicles a pályán létrehozott járművek
-   * @param exits    a pályán található kijáratok
+   * @param exits a pályán található kijáratok
    * @param targetId az ellenőrizendő céljármű azonosítója
    * @throws MapParserException ha a céljármű hiányzik, nem vízszintes,
    *                            vagy a sorában nincs kijárat
